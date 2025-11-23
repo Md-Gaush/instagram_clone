@@ -1,6 +1,6 @@
 import { resolvePath } from "react-router-dom";
 
-export const USER_API_ENDPOINT = "http://localhost:7000";
+export const USER_API_ENDPOINT = "https://instagram-clone-7tzt.onrender.com";
 
 export const readFileDataUrl = (file) => {
     return new Promise((resolve, reject) => {
