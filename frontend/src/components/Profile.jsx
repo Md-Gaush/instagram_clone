@@ -29,7 +29,8 @@ const Profile = () => {
   const followUnfollow = useFollowUnfollow();
 
   const displayPost =
-    activeTab === "posts" ? userProfile?.posts : userProfile?.bookmarks;
+  activeTab === "posts" ? userProfile?.posts || [] : userProfile?.bookmarks || [];
+
 
   return (
     <div className="flex max-w-5xl justify-center mx-auto px-4 sm:px-6 lg:px-10">
@@ -43,7 +44,7 @@ const Profile = () => {
             <Avatar className="w-28 h-28 sm:w-32 sm:h-32">
               <AvatarImage src={userProfile?.profilePicture} alt="image" />
               <AvatarFallback>
-                {userProfile?.username.slice(0, 2).toUpperCase()}
+                {userProfile?.username?.slice(0, 2).toUpperCase()}
               </AvatarFallback>
             </Avatar>
           </section>
@@ -164,8 +165,8 @@ const Profile = () => {
                 User has not posted yet
               </div>
             ) : (
-              displayPost.map((post) => (
-                <div key={post._id} className="relative group cursor-pointer">
+              displayPost?.map((post) => (
+                <div key={post?._id} className="relative group cursor-pointer">
                   <img
                     src={post?.image}
                     alt="image"
