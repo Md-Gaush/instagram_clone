@@ -18,6 +18,9 @@ const Profile = () => {
   const isFollowing = user?.following?.includes(userProfile?._id);
   const [activeTab, setActiveTab] = useState("posts");
 
+  console.log('hii')
+console.log("userProfile",userProfile)
+
   const handleTabChange = (tab) => {
     if (tab === "tags" || tab === "reels") {
       toast.info(`${tab.toUpperCase()} feature is under development.`);
@@ -31,6 +34,7 @@ const Profile = () => {
   const displayPost =
   activeTab === "posts" ? userProfile?.posts || [] : userProfile?.bookmarks || [];
 
+  if (!userProfile) return <div>Loading...</div>;
 
   return (
     <div className="flex max-w-5xl justify-center mx-auto px-4 sm:px-6 lg:px-10">
